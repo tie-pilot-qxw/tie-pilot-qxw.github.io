@@ -24,6 +24,7 @@
     pdftitle={Xinwei Qiang — CV},
     pdfauthor={Xinwei Qiang},
     pdfcreator={LaTeX},
+    hypertexnames=false,
     colorlinks=true,
     urlcolor=primaryColor
 }
@@ -94,8 +95,8 @@ compilers that generate multi-GPU kernels overlapping computation with communica
 and serving systems for LLMs and diffusion transformers.
 I also apply these techniques to zero-knowledge proof computation.
 
-% ===== Publications =====
-\section{Publications}
+% ===== Selected Publications =====
+\section{Selected Publications}
 
 \venue{PPoPP '27}
 Plectra: Scheduling Parallelism for Diffusion Transformer.\\
@@ -113,8 +114,8 @@ Yufei Ding, Adnan Aziz
 \pubsep
 
 \venue{ASPLOS '27}
-Impeller: Scalable and Efficient Zero-Knowledge Proof
-Computation Framework via Graph Compilation.\\
+\href{https://dl.acm.org/doi/10.1145/3845814.3850027}{Impeller: Scalable and Efficient Zero-Knowledge Proof
+Computation Framework via Graph Compilation}.\\
 Liukun Yu*, \textbf{Xinwei Qiang}*, Shixuan Sun,
 Chen Chen, Jingwen Leng, Jin Dong
 
@@ -125,14 +126,6 @@ FluxZK: Scalable and Efficient Zero-Knowledge Proof Computation via GPU Accelera
 \textbf{Xinwei Qiang}*, Liukun Yu*, Xiyu Wang, Zhengyi Li,
 Shixuan Sun, Jingwen Leng, Chen Chen, Jiaping Gui,
 Zhenzhe Zheng, Jin Dong, Minyi Guo
-
-\pubsep
-
-\venue{ICML '26}
-TritonGym: A Benchmark for Agentic LLM Workflows in Triton GPU Code Generation.\\
-Yue Guan*, Yichen Lin*, Xu Zhao, Jianzhu Yao,
-\textbf{Xinwei Qiang}, Zhongkai Yu, Pramod Viswanath,
-Yufei Ding, Adnan Aziz
 
 \pubsep
 
@@ -150,15 +143,6 @@ Reproducible LLM Training.\\
 \textbf{Xinwei Qiang}, Hongmin Chen, Shixuan Sun,
 Jingwen Leng, Xin Liu, Minyi Guo
 
-\pubsep
-
-\venue{SOSP '25}
-Mercury: Unlocking Multi-GPU Operator Optimization for LLMs
-via Remote Memory Scheduling.\\
-Yue Guan, \textbf{Xinwei Qiang}, Zaifeng Pan,
-Daniels Johnson, Yuanwei Fang, Keren Zhou, Yuke Wang,
-Wanlu Li, Yufei Ding, Adnan Aziz
-
 \vspace{2pt}
 
 {\small * Equal contribution.}
@@ -167,12 +151,25 @@ Wanlu Li, Yufei Ding, Adnan Aziz
 \section{Preprints}
 
 \venue{arXiv '26}
+Understanding GPU Megakernels: Why Residency Can Mislead.\\
+\textbf{Xinwei Qiang}, Ziyi Xu, Chang Chen, Zaifeng Pan,
+Zhongkai Yu, Yue Guan, Yufei Ding
+
+\pubsep
+
+\venue{arXiv '26}
+Weights That Stay: On-Chip Megakernels for Serial Heads in Speculative Decoding.\\
+\textbf{Xinwei Qiang}, Ziyi Xu, Zaifeng Pan, Chang Chen, Yufei Ding
+
+\pubsep
+
+\venue{arXiv '26}
 Beyond Parallel Blindness: Information Floors and Model Gaps
 in Block Drafting.\\
 \textbf{Xinwei Qiang}, Xiang Fang, Chang Chen, Zaifeng Pan, Yue Guan, Yufei Ding
 
-% ===== Research Appointments =====
-\section{Research Appointments}
+% ===== Research Experience =====
+\section{Research Experience}
 
 \textbf{Research Assistant}, EPCC Lab,
 Shanghai Jiao Tong University
@@ -208,5 +205,54 @@ C/C++, CUDA, Python, Rust, Triton
 
 \textbf{Frameworks:}
 PyTorch, SGLang, vLLM-Omni
+
+\newpage
+
+% ===== Additional Publications =====
+\section{Additional Publications}
+
+\venue{ICML '26}
+TritonGym: A Benchmark for Agentic LLM Workflows in Triton GPU Code Generation.\\
+Yue Guan*, Yichen Lin*, Xu Zhao, Jianzhu Yao,
+\textbf{Xinwei Qiang}, Zhongkai Yu, Pramod Viswanath,
+Yufei Ding, Adnan Aziz
+
+\pubsep
+
+\venue{SOSP '25}
+Mercury: Unlocking Multi-GPU Operator Optimization for LLMs
+via Remote Memory Scheduling.\\
+Yue Guan, \textbf{Xinwei Qiang}, Zaifeng Pan,
+Daniels Johnson, Yuanwei Fang, Keren Zhou, Yuke Wang,
+Wanlu Li, Yufei Ding, Adnan Aziz
+
+\vspace{2pt}
+
+{\small * Equal contribution.}
+
+% ===== Additional Preprints =====
+\section{Additional Preprints}
+
+\venue{arXiv '26}
+\href{https://arxiv.org/abs/2610.11158}{Zepp: Accelerating Distributed MoE Serving under Relaxed Balance Constraints}.\\
+Chang Chen, Andrew Yang, Tiancheng Chen, Jiangfei Duan, \textbf{Xinwei Qiang}, Zhongkai Yu, Xiang Fang, Yufei Ding
+
+\pubsep
+
+\venue{arXiv '26}
+\href{https://arxiv.org/abs/2609.32283}{AgentReplay: Token-Wise Trace Replay Is Essential for Fair Serving System Performance Benchmarking}.\\
+Zaifeng Pan, Michael Wang, Chris Wu, Zhengding Hu, \textbf{Xinwei Qiang}, Zhongkai Yu, Yufei Ding
+
+\pubsep
+
+\venue{arXiv '26}
+\href{https://arxiv.org/abs/2609.32278}{RR-Evict: Fine-Grained Prefix Cache Eviction beyond LRU for Agentic LLM Serving}.\\
+Zaifeng Pan, Chris Wu, Zhengding Hu, \textbf{Xinwei Qiang}, Zhongkai Yu, Yufei Ding
+
+\pubsep
+
+\venue{arXiv '26}
+\href{https://arxiv.org/abs/2609.12299}{Argus: Orchestrating Cross-Layer GPU Performance Measurements around Semantic Regions}.\\
+Jianzhu Yao, Yue Guan, Srivatsan Ramesh, Yuanwei Fang, Jian Jiao, Boda Li, Yueming Hao, \textbf{Xinwei Qiang}, Pramod Viswanath, Yufei Ding, Bill Yoshimi, Alexey Loginov, Shane Nay, Adnan Aziz
 
 \end{document}

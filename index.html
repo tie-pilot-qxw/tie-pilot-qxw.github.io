@@ -69,17 +69,20 @@
           <ul class="news-list">
             <li><time>Aug 2026</time><span>Our technical note on <a href="blog/reconstructing-a-megakernel-with-pdl/">reconstructing megakernel persistence with PDL</a> is now available.</span></li>
             <li><time>Jul 2026</time><span><a href="#fluxzk">FluxZK</a> is accepted to SC ’26.</span></li>
-            <li><time>Apr 2026</time><span><a href="#tritongym">TritonGym</a> is accepted to ICML ’26.</span></li>
+            <li><time>Apr 2026</time><span><a href="publications/#tritongym">TritonGym</a> is accepted to ICML ’26.</span></li>
             <li><time>Apr 2026</time><span><a href="#fluxzk">FluxZK</a> is selected for a poster presentation at HPDC ’26.</span></li>
             <li><time>Mar 2026</time><span><a href="#syncopate">Syncopate</a> is accepted to OSDI ’26.</span></li>
             <li><time>Jan 2026</time><span><a href="#dash">DASH</a> is accepted to ICLR ’26.</span></li>
-            <li><time>Jul 2025</time><span><a href="#mercury">Mercury</a> is accepted to SOSP ’25.</span></li>
+            <li><time>Jul 2025</time><span><a href="publications/#mercury">Mercury</a> is accepted to SOSP ’25.</span></li>
           </ul>
         </details>
       </section>
 
       <section id="publications">
-        <h2>Publications</h2>
+        <div class="section-heading">
+          <h2>Selected Publications</h2>
+          <a href="publications/">Full publication list →</a>
+        </div>
         <ol class="publication-list">
           <li id="gf-dit">
             <div class="venue-badge">PPoPP ’27</div>
@@ -109,6 +112,7 @@
               <p class="paper-title">Impeller: Scalable and Efficient Zero-Knowledge Proof Computation Framework via Graph Compilation</p>
               <p>Liukun Yu*, <strong>Xinwei Qiang*</strong>, Shixuan Sun, Chen Chen, Jingwen Leng, Jin Dong</p>
               <div class="paper-links">
+                <a href="https://dl.acm.org/doi/10.1145/3845814.3850027">Paper</a>
                 <a href="https://github.com/SJTU-Liquid/Impeller">Code</a>
               </div>
             </div>
@@ -121,18 +125,6 @@
               <div class="paper-links">
                 <a href="https://dl.acm.org/doi/10.1145/3806645.3820068">Poster</a>
                 <a href="https://github.com/SJTU-Liquid/FluxZK">Code</a>
-              </div>
-            </div>
-          </li>
-          <li id="tritongym">
-            <div class="venue-badge">ICML ’26</div>
-            <div class="paper-content">
-              <p class="paper-title">TritonGym: A Benchmark for Agentic LLM Workflows in Triton GPU Code Generation</p>
-              <p>Yue Guan*, Yichen Lin*, Xu Zhao, Jianzhu Yao, <strong>Xinwei Qiang</strong>, Zhongkai Yu, Pramod Viswanath, Yufei Ding, Adnan Aziz</p>
-              <div class="paper-links">
-                <a href="https://openreview.net/forum?id=Htq2loTQTL">Paper</a>
-                <a href="https://github.com/yil384/TritonGym">Code</a>
-                <a href="https://tritongym.picasso-lab.com/">Project</a>
               </div>
             </div>
           </li>
@@ -158,24 +150,30 @@
               </div>
             </div>
           </li>
-          <li id="mercury">
-            <div class="venue-badge">SOSP ’25</div>
+          <li id="understanding-megakernels">
+            <div class="venue-badge">arXiv ’26</div>
             <div class="paper-content">
-              <p class="paper-title">Mercury: Unlocking Multi-GPU Operator Optimization for LLMs via Remote Memory Scheduling</p>
-              <p>Yue Guan, <strong>Xinwei Qiang</strong>, Zaifeng Pan, Daniels Johnson, Yuanwei Fang, Keren Zhou, Yuke Wang, Wanlu Li, Yufei Ding, Adnan Aziz</p>
+              <p class="paper-title">Understanding GPU Megakernels: Why Residency Can Mislead</p>
+              <p><strong>Xinwei Qiang</strong>, Ziyi Xu, Chang Chen, Zaifeng Pan, Zhongkai Yu, Yue Guan, Yufei Ding</p>
               <div class="paper-links">
-                <a href="https://doi.org/10.1145/3731569.3764798">Paper</a>
-                <a href="https://github.com/ChandlerGuan/mercury_artifact">Code</a>
+                <a href="https://arxiv.org/abs/2611.00495">Paper</a>
+                <a href="https://github.com/tie-pilot-qxw/pdl-megakernel-reconstruction">Code</a>
+                <a href="blog/reconstructing-a-megakernel-with-pdl/">Blog</a>
               </div>
             </div>
           </li>
-        </ol>
-        <p class="note">* Equal contribution.</p>
-      </section>
-
-      <section id="preprints">
-        <h2>Preprints</h2>
-        <ol class="publication-list">
+          <li id="weights-that-stay">
+            <div class="venue-badge">arXiv ’26</div>
+            <div class="paper-content">
+              <p class="paper-title">Weights That Stay: On-Chip Megakernels for Serial Heads in Speculative Decoding</p>
+              <p><strong>Xinwei Qiang</strong>, Ziyi Xu, Zaifeng Pan, Chang Chen, Yufei Ding</p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/abs/2611.00506">Paper</a>
+                <a href="https://github.com/tie-pilot-qxw/dspark-markov-walk">Code</a>
+                <a href="blog/markov-walk-on-chip/">Blog</a>
+              </div>
+            </div>
+          </li>
           <li id="parallel-blindness">
             <div class="venue-badge">arXiv ’26</div>
             <div class="paper-content">
@@ -189,6 +187,7 @@
             </div>
           </li>
         </ol>
+        <p class="note">* Equal contribution.</p>
       </section>
 
       <section id="experience">

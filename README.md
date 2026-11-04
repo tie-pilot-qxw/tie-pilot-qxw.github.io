@@ -2,6 +2,10 @@
 
 A simple, responsive, framework-free academic website generated from the information in `main.tex`.
 
+The homepage shows all first-author and co-first-author papers under Selected Publications.
+The full list lives at `publications/index.html`;
+keep its entries synchronized with the selected and additional publications in `main.tex`.
+
 The standalone blog index lives at `blog/index.html`. Add future post entries there and place each
 post in its own subdirectory under `blog/`. Each post directory should contain an `article.md`;
 the build script discovers all such posts, generates their `index.html` files and refreshes the
