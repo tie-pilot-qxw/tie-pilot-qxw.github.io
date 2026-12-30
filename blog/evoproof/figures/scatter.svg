@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 372" role="img" aria-labelledby="title desc">
+<title id="title">How the right offset can arrive too late</title>
+<desc id="desc">In one possible execution, warp 1 loads a stale offset, then warp 0 writes the correct offset. Warp 1 uses the stale value in its register to write into the guard region.</desc>
+<defs>
+<style>
+text{font-family:Lato,Arial,sans-serif;fill:#182e39;font-size:18px}.key{font-size:14px;letter-spacing:1.4px;font-weight:700;fill:#4f6471}.code{font-family:"DejaVu Sans Mono",monospace;font-size:16px}.strong{font-weight:700}.bad{fill:#a53b1a}.good{fill:#00685f}
+</style>
+<marker id="tip" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#6d818c"/></marker>
+</defs>
+<rect width="800" height="372" rx="12" fill="#f4f7f8"/>
+<text x="25" y="34" class="key">SOURCE TO PTX</text><text x="325" y="34" class="key">ONE POSSIBLE EXECUTION</text>
+<path d="M25 49H775M298 18V351" stroke="#c2d0d4"/>
+<text x="25" y="86" class="strong good">Warp 0 writes</text>
+<text x="25" y="116" class="code">626  tl.store</text>
+<text x="25" y="144" class="code"> 76  @%p2 st.global.b32</text>
+<path d="M25 173H271" stroke="#c2d0d4" stroke-dasharray="4 5"/>
+<text x="25" y="202" class="strong">No barrier in between</text>
+<path d="M25 222H271" stroke="#c2d0d4" stroke-dasharray="4 5"/>
+<text x="25" y="261" class="strong bad">All eight warps read</text>
+<text x="25" y="292" class="code">628  tl.load</text>
+<text x="25" y="320" class="code"> 84  ld.global.b32</text>
+<path d="M343 79V335" fill="none" stroke="#6d818c" stroke-width="2" marker-end="url(#tip)"/>
+<g fill="#a53b1a"><circle cx="343" cy="94" r="7"/><circle cx="343" cy="282" r="7"/></g><circle fill="#00685f" cx="343" cy="188" r="7"/>
+<text x="370" y="88" class="strong bad">Warp 1 reads 10,624.</text>
+<text x="370" y="116">It keeps that offset in a register.</text>
+<text x="370" y="182" class="strong good">Warp 0 writes 128.</text>
+<text x="370" y="210">The array in memory now looks right.</text>
+<text x="370" y="276" class="strong bad">Warp 1 still uses 10,624.</text>
+<text x="370" y="304">The write lands in the guard region.</text>
+</svg>

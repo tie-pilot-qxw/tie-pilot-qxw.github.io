@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 417" role="img" aria-labelledby="title desc">
+<title id="title">What the agent can change in EvoProof</title>
+<desc id="desc">The agent can change the proof inputs and the prover. Lean checks the resulting proof against a fixed safety theorem for the original kernel, its assumptions and the PTX semantics.</desc>
+<defs>
+<style>
+text{font:18px Lato,Arial,sans-serif;fill:#182e39}.key{font-size:14px;font-weight:700;letter-spacing:1.4px;fill:#4f6471}.title{font-size:20px;font-weight:700}.teal{fill:#00685f}.rust{fill:#a53b1a}.small{font-size:16px}.light{fill:#f4f7f8}
+</style>
+<marker id="flow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#00685f"/></marker>
+<marker id="input" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#637d88"/></marker>
+</defs>
+<rect width="800" height="417" rx="12" fill="#f4f7f8"/>
+<text x="27" y="35" class="key teal">WHAT THE AGENT CAN CHANGE</text>
+<g stroke="#79b1a9" fill="#e7f4f1">
+<rect x="27" y="52" width="332" height="102" rx="8"/>
+<rect x="441" y="52" width="332" height="102" rx="8"/>
+</g>
+<g text-anchor="middle">
+<text x="193" y="83" class="title teal">Proof inputs</text>
+<text x="193" y="112">Describe the protocol.</text>
+<text x="193" y="136">Supply lemmas and proof hints.</text>
+<text x="607" y="83" class="title teal">Prover</text>
+<text x="607" y="112">Choose which facts to use.</text>
+<text x="607" y="136">Automate a new proof strategy.</text>
+</g>
+<path d="M359 103H437" stroke="#00685f" stroke-width="2" marker-end="url(#flow)"/>
+<path d="M607 154V270" stroke="#00685f" stroke-width="2" marker-end="url(#flow)"/>
+<text x="622" y="217" class="teal small">Proposed proof</text>
+<text x="27" y="202" class="key">WHAT STAYS FIXED</text>
+<rect x="27" y="221" width="332" height="162" rx="8" fill="white" stroke="#afc4ca"/>
+<rect x="441" y="274" width="332" height="109" rx="8" fill="#193943"/>
+<path d="M359 329H437" stroke="#637d88" stroke-width="2" marker-end="url(#input)"/>
+<g text-anchor="middle">
+<text x="193" y="254" class="title">Safety theorem</text>
+<path d="M55 270H331" stroke="#d2dfe3"/>
+<text x="193" y="299">Original PTX kernel</text>
+<text x="193" y="327">Stated assumptions</text>
+<text x="193" y="355">PTX semantics in Lean</text>
+<text x="607" y="309" class="title light">Lean</text>
+<text x="607" y="338" class="light">Does this proof establish</text>
+<text x="607" y="361" class="light">the original theorem?</text>
+</g>
+</svg>
