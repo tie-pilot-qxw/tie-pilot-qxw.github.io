@@ -39,7 +39,7 @@
         <div class="post-tags" aria-label="Article topics">
           $for(tags)$<span>$tags$</span>$endfor$
         </div>
-        <p class="post-byline">$authors$ <span aria-hidden="true">·</span> $date$</p>
+        <p class="post-byline">$if(authors)$$authors$ <span aria-hidden="true">·</span> $endif$$date$</p>
       </div>
     </section>
 

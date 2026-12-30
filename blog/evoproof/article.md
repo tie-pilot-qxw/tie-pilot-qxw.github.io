@@ -1,7 +1,6 @@
 ---
 title: "Can AI Agents Improve Their Own GPU Kernel Verifier?"
 description: "We built EvoProof to let AI agents improve the tools they use to verify GPU kernels. Here's what we learned from five FlashAttention-4 variants and one missing wait."
-authors: "Xinwei Qiang"
 date: "December 30, 2026"
 tags:
   - GPU Kernels
