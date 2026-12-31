@@ -81,9 +81,21 @@ Here's how the proof input describes the two sets of barriers in the FlashAttent
 ]
 ```
 
-Each slot has two directions of communication. The producer tells the consumer that the slot is full (`KVF`). The consumer tells the producer it's empty again (`KVE`). Look again at the copy on line 390. Alongside the destination we just worked out, it names a barrier at `[%r19+16]` to track completion. For a copy into slot 3, we need to show that the completion goes to the full barrier for slot 3, too.
+Each slot has a pair of barriers. The consumer waits on `KVF` for the data to arrive. The producer waits on `KVE` before reusing the slot.
 
-The agent also supplies ordering certificates describing how synchronization orders the accesses. EvoProof validates those certificates against the code. Once we've described the handoff, we want the prover to do the work of checking each occurrence, including all four copies above.
+Earlier we showed only the destination of the copy on line 390. Here's a closer look at the same instruction, with the opcode and source operands abbreviated.
+
+```ptx
+cp.async.bulk.tensor.4d…
+    [%r451+34816],  // where the data goes
+    […],            // source tensor and coordinates
+    [%r19+16],      // barrier updated on completion
+    %rd134;
+```
+
+The agent identifies this instruction as the copy that fills a slot in the K/V ring. The prover then has to check that the two addresses agree on the slot every time the instruction runs. If `[%r451+34816]` points into slot 3, `[%r19+16]` must point to `KVF[3]`. Updating `KVF[4]` instead could let a consumer read slot 4 before its data arrives.
+
+The agent also supplies ordering certificates that spell out which synchronization events put one memory access before another. EvoProof checks those certificates against the PTX for each of the four copies we saw earlier.
 
 ## Where automation stops
 
