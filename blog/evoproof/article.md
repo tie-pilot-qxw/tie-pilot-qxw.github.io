@@ -181,7 +181,7 @@ One more premise helps explain why we need `StaticSafety`. Among other things, t
 
 The `∀` covers every execution prefix the formalized PTX memory model allows for any launch that meets the stated constraints. For the TMEM handoff, every read issued against that storage must complete before the warp frees it. Lean checked the argument from the stated premises to the safety theorem with no `sorry` placeholders.
 
-For run 22b, we used scripts to rewrite parts of the generated proofs without changing the theorem statements. We also relied on Lean's native compiler for 116,661 checks via `native_decide`.
+For run 22b, we used scripts to rewrite parts of the generated proofs without changing the theorem statements.
 
 ## A verifier that grows with its users
 
