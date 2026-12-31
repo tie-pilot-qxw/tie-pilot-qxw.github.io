@@ -87,15 +87,29 @@ The agent also supplies ordering certificates describing how synchronization ord
 
 ## Where automation stops
 
-Most of the synchronization patterns we encounter fit the existing automation. When the prover gets stuck, the agent can intervene in a single proof step and leave the rest to the prover.
+EvoProof handles most of the synchronization patterns we see automatically. When the prover gets stuck, we want the agent to be able to pick up at the exact step that failed and hand the rest of the proof back to the prover.
 
-One case comes up when the prover needs a lemma about how a kernel uses an atomic counter. Suppose eight readers each increment the counter to signal that they're done with a tile. The memory model tells us what an atomic increment guarantees. It takes a separate argument to show that eight increments mean eight different readers have finished. If we already know that only those readers can increment the counter, the agent can complete the counting argument by proving that the loop lets each reader reach the increment at most once per tile. We still have to check that every read is ordered before the overwrite.
+Take eight threads that each call `i = atomicAdd(&counter, 1)` once, then write to `out[i]`. The counter starts at zero, only these threads modify it, and each atomic operation's scope includes all eight threads. To show that no two threads write to the same element, the prover needs to know how the eight return values relate to one another.
 
-Another case arises when the prover already has all the facts it needs but struggles to combine them. A fact that seems unrelated to the final goal may be just what the prover needs several steps into the argument. The agent can point out which premises to use at that step, then let the prover check the deduction and carry on. A single gap in the automation should cost the agent only the work of filling that gap.
+If the prover gets stuck here, EvoProof lets the agent **state and prove its own lemma**. In this case, the agent can prove that the eight return values form a permutation of 0 through 7.
+
+The proof uses the PTX memory model's axioms for atomic operations. In modification order on the counter, the first call reads 0 and writes 1, the second reads 1 and writes 2, and so on. Each call returns the old value. We don't know which thread gets 0, but we know exactly one does. The same holds for every other index through 7. The prover can now use the lemma to rule out two threads writing to the same element.
+
+A small change to the kernel changes the lemma we want. Suppose each thread adds four and writes four consecutive elements starting at the index it gets back. Distinct starting indices alone wouldn't rule out overlap. Here the agent can prove that the eight starting indices are a permutation of 0, 4, 8, …, 28. And some kernels deliberately rely on wraparound. With an unsigned 32-bit counter initialized to `0xfffffffc` and an increment of one, it's the fifth call in modification order that returns zero.
+
+The atomic operation has the same semantics in all three cases. The algorithm determines which property of the return values matters. That's why we want the agent to be able to introduce a lemma while working on a kernel, even if nobody anticipated that use of the counter when building the prover.
+
+Sometimes the agent doesn't need to prove anything new. In the wraparound example, the prover may already know that the counter starts at `0xfffffffc` and that each of the four preceding calls adds one. If it fails to connect those facts to the fifth call, the agent can select them as premises for that step and let the prover do the arithmetic.
 
 ## Teaching EvoProof to handle the next kernel
 
-Sometimes the most useful thing an agent can do after filling a gap is to make sure nobody has to fill it again. In FlashAttention, the repetition started before we even ran the prover.
+We can't anticipate every way a kernel will use atomics. But once an agent has worked through a few kernels, it may notice that it keeps proving variations of the same lemma.
+
+Consider the first two uses of the counter above. Both use `atomicAdd` to reserve a block of consecutive indices. One reserves a single index at a time, the other four. An agent could generalize the two proofs to any fixed block size and teach the prover to recognize this pattern. The prover would still have to check the conditions behind the argument, including that the counter can't wrap around during allocation.
+
+The next kernel might reserve eight indices at a time. If the conditions hold, the prover could handle it without another hint. A kernel that deliberately relies on wraparound would still need a different argument. That's where the agent steps in again.
+
+In FlashAttention-4, we saw a similar opportunity to turn repeated work into code even before proof search began.
 
 Remember the two JSON entries describing the full and empty barriers? They were the easy part. We also needed to say where each slot's permission starts and how the producer waits for each slot to come back at the end of the pipeline. Across the whole kernel, an early version of the input described 46 loops and contained 1,016 protocol invariants.
 
@@ -116,7 +130,7 @@ The DSL made it easy to change the number of slots. Other inputs have to fit tog
 
 The agent can now ask `ptxcheck satgen` to find those values. The command turns the launch constraints into a query for Z3, then runs EvoProof's own checks on the proposed launch before writing it to the proof input. If the agent changes the layout, it can rerun the command instead of working out a new set of addresses by hand.
 
-The agent can go further and edit the proof search itself. For instance, it can turn a hint about which premises to use into a rule for choosing them. That's where we want a firm boundary. We fix the kernel, the assumptions, the PTX semantics in Lean, and the safety theorem for the task. Whatever changes the agent makes to the prover, Lean still has to check a proof of that same theorem.
+The agent can change any of these tools, including the prover itself. What stays fixed is the verification task. Before the agent starts, we fix the kernel, the assumptions, the PTX semantics in Lean, and the safety theorem. Whatever the agent changes, Lean still has to check a proof of that same theorem.
 
 <figure>
   <a href="figures/proof-loop.svg"><img src="figures/proof-loop.svg" alt="The agent can add lemmas, select premises, and modify the prover. Lean checks the resulting proof against the fixed PTX semantics and the original safety goal." /></a>
