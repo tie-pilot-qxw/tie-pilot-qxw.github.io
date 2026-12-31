@@ -158,19 +158,16 @@ We added one instruction immediately after the fourth load. It makes the thread 
 
 With that change, the proof can use the wait to order the reads before the barrier and the barrier to order them before deallocation. This is a finding about the guarantees of the original PTX. We have no hardware failure to report for this kernel.
 
-Here's how far EvoProof got on the twelve-slot kernel with that one-line fix, using revision `5f1d1c9273`.
-
+With that one-line fix, Lean checked the safety proof for the twelve-slot FlashAttention-4 kernel under the assumptions below.
 
 | Step | Result |
 |---|---|
 | Patched PTX analyzed | 4,201 lines |
-| Interaction groups with safety arguments constructed | 8 of 8 |
-| Additional lemmas requested by the prover | 0 |
-| Lean checks awaiting execution | 12,303 |
-| End-to-end safety proof | Pending |
+| Interaction groups | 8 of 8 |
+| Lean modules checked | 3,946 of 3,946 |
+| Safety theorem | Proved in Lean under stated assumptions |
 
-
-EvoProof had constructed the arguments for all eight groups, including the output handoff. The 12,303 Lean checks hadn't run yet, so the end-to-end verdict was `SAFETY PENDING`.
+We used the claims from EvoProof run 22b and scripts to rewrite parts of the generated proofs while keeping the theorem statements fixed. Lean checked how the claims fit together, all the way up to the safety theorem. The proof takes solver results, execution facts, and model and input assumptions as premises. It also relies on Lean's native compiler for 116,661 checks.
 
 ## A verifier that grows with its users
 
