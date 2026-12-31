@@ -1,6 +1,6 @@
 ---
 title: "Can AI Agents Improve Their Own GPU Kernel Verifier?"
-description: "We built EvoProof to let AI agents improve the tools they use to verify GPU kernels. Here's what we learned from five FlashAttention-4 variants and one missing wait."
+description: "How AI agents can improve a GPU kernel verifier, and what EvoProof found when we checked FlashAttention-4."
 date: "December 30, 2026"
 tags:
   - GPU Kernels
@@ -99,7 +99,7 @@ Sometimes the most useful thing an agent can do after filling a gap is to make s
 
 Remember the two JSON entries describing the full and empty barriers? They were the easy part. We also needed to say where each slot's permission starts and how the producer waits for each slot to come back at the end of the pipeline. Across the whole kernel, an early version of the input described 46 loops and contained 1,016 protocol invariants.
 
-Working with coding agents, we built a small domain-specific language (DSL) in Python for writing EvoProof inputs. Here's the part of the FA4 generator that gives each slot's token to its empty barrier at startup.
+A coding agent helped build a Python DSL for writing these inputs. Here's how the FA4 generator gives each slot's token to its empty barrier at startup.
 
 ```python
 S = cfg.kv_slots
@@ -110,11 +110,11 @@ for s in range(S):
 
 To test the first version, we generated the entire file and compared it with the input we had been using. The two JSON structures matched down to the last invariant.
 
-The more interesting test came with an FP8 kernel. It had **eleven slots**. Our first template still had loop IDs and tile sizes from the original kernel baked into it. We changed it to read loop IDs from the PTX and take the layout from the kernel configuration. The same DSL program then produced the eleven initial permissions and the eleven waits at the end of the pipeline. Nobody had to go through the proof input renumbering steps.
+Then the agent tried the generator on an FP8 version of FA4 with eleven slots. Changing `kv_slots` took care of the loop above, but the template still had loop IDs and tile sizes from the original kernel baked into it. The agent changed the generator to read loop IDs from the PTX and the memory layout from the kernel configuration. The same DSL program now produced eleven initial permissions and eleven waits at the end of the pipeline. Nobody had to renumber the steps that followed.
 
-That saved us work writing down the protocol. We also changed EvoProof itself. To check a model, EvoProof asks for paths through it that collectively visit every event. Finding enough paths by hand gets particularly tedious when different lanes take different branches. An agent helped us add a command, `ptxcheck propose-witnesses`, that searches for paths covering events it hasn't reached yet and checks the paths it finds.
+The DSL made it easy to change the number of slots. Other inputs have to fit together in ways that are harder to capture in a template. Take the launch parameters. For FA4, the agent has to give EvoProof one concrete launch that satisfies all the assumptions at once. Even after picking the tensor dimensions, it still has to find buffer addresses that leave enough room for each tensor and keep the output clear of the inputs.
 
-On the eleven-slot kernel, ten paths covered all 621 events in the model. The same command covered every modeled event on four other FA4 variants. That's a concrete piece of verification work we can now hand to the tool. Covering the events in a model still leaves us with the harder job of proving that the PTX follows it safely.
+The agent can now ask `ptxcheck satgen` to find those values. The command turns the launch constraints into a query for Z3, then runs EvoProof's own checks on the proposed launch before writing it to the proof input. If the agent changes the layout, it can rerun the command instead of working out a new set of addresses by hand.
 
 The agent can go further and edit the proof search itself. For instance, it can turn a hint about which premises to use into a rule for choosing them. That's where we want a firm boundary. We fix the kernel, the assumptions, the PTX semantics in Lean, and the safety theorem for the task. Whatever changes the agent makes to the prover, Lean still has to check a proof of that same theorem.
 
@@ -123,11 +123,11 @@ The agent can go further and edit the proof search itself. For instance, it can 
   <figcaption>Figure 2. What can change during a proof attempt, and what stays fixed.</figcaption>
 </figure>
 
-We know the same code helped us check five different models. We still want to measure how many tokens it saves across kernels once we include the cost of building and maintaining it.
+The DSL already paid off when the slot count changed. What we want to measure next is how many kernels it takes to recover the tokens an agent spends building and maintaining a tool like this.
 
 ## Verifying FlashAttention-4
 
-So far we've seen how to build a model of a FlashAttention kernel and check that its events are reachable. We also ran EvoProof on the original twelve-slot kernel to see whether the compiled PTX actually follows the protocol. The key and value pipeline we've been looking at accounts for one of eight groups of interactions in that check.
+We put EvoProof to work on the original twelve-slot FA4 kernel. The K/V pipeline we've been following accounts for just one of the eight groups of interactions we checked against the compiled PTX.
 
 The verifier flagged a problem on the output side. In a strict check of the original PTX, EvoProof reported `KERNEL VIOLATION`. It identified four asynchronous loads from tensor memory (TMEM). The PTX didn't guarantee that all four would finish before another warp freed the memory.
 
@@ -177,7 +177,7 @@ ClosedLeaves ⇒
 
 `ClosedLeaves` collects the facts Lean takes as given. For this kernel, they include 28,300 solver results, 7,899 facts from the PTX executor, 1,405 checks that the protocol invariants hold initially, and 47 input assumptions.
 
-One more premise helps explain why we need `StaticSafety`. Among other things, the static checks require that the assumptions can all hold at once. EvoProof checked this for a launch with one query, one key, one attention head, and a head dimension of 64. Without that check, contradictory assumptions could leave us with an empty set of allowed executions, making the safety claim trivially true.
+The launch check we saw earlier is part of `StaticSafety`. If two assumptions contradict each other, no launch satisfies them both. A claim about every allowed execution would then be trivially true. One valid launch rules that out.
 
 The `∀` covers every execution prefix the formalized PTX memory model allows for any launch that meets the stated constraints. For the TMEM handoff, every read issued against that storage must complete before the warp frees it. Lean checked the argument from the stated premises to the safety theorem with no `sorry` placeholders.
 
