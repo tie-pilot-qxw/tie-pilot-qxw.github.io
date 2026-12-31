@@ -167,13 +167,21 @@ With that one-line fix, Lean checked the safety proof for the twelve-slot FlashA
 | Lean modules checked | 3,946 of 3,946 |
 | Safety theorem | Proved in Lean under stated assumptions |
 
-In shorthand, the theorem Lean checked is `ClosedLeaves → Safe`.
+Here's the theorem Lean checked, in simplified notation. Let `P` be the patched PTX, `L` a symbolic launch specification, and `A` the assumptions. For this kernel, the head dimension is fixed at 64, while `gridDim.x` can vary within the stated constraints.
 
-`ClosedLeaves` collects the facts Lean takes as given. For this kernel, they include 28,300 solver results, 7,899 facts from the PTX executor, 1,405 facts about initial model states, and 47 input assumptions. There's one more premise worth a closer look. EvoProof checked that a specific launch with one query, one key, one attention head, and a head dimension of 64 satisfies all the input assumptions at once. That rules out an easy way to prove a kernel safe by accident. If the assumptions contradicted each other, there would be no executions to check.
+```text
+ClosedLeaves ⇒
+  StaticSafety(P, L, A) ∧
+  (∀ E ∈ AllowedExecutions(P, L, A), Safe(E))
+```
 
-`Safe` covers every execution the model allows under those assumptions. For example, the proof has to account for the ordering of the TMEM reads and deallocation across all those executions. Lean checked the argument from the stated premises to the safety theorem with no `sorry` placeholders.
+`ClosedLeaves` collects the facts Lean takes as given. For this kernel, they include 28,300 solver results, 7,899 facts from the PTX executor, 1,405 checks that the protocol invariants hold initially, and 47 input assumptions.
 
-For this run we used EvoProof's 22b claims and scripts to rewrite parts of the generated proofs without changing the theorem statements. We also relied on Lean's native compiler for 116,661 checks.
+One more premise helps explain why we need `StaticSafety`. Among other things, the static checks require that the assumptions can all hold at once. EvoProof checked this for a launch with one query, one key, one attention head, and a head dimension of 64. Without that check, contradictory assumptions could leave us with an empty set of allowed executions, making the safety claim trivially true.
+
+The `∀` covers every execution prefix the formalized PTX memory model allows for any launch that meets the stated constraints. For the TMEM handoff, every read issued against that storage must complete before the warp frees it. Lean checked the argument from the stated premises to the safety theorem with no `sorry` placeholders.
+
+For run 22b, we used scripts to rewrite parts of the generated proofs without changing the theorem statements. We also relied on Lean's native compiler for 116,661 checks via `native_decide`.
 
 ## A verifier that grows with its users
 
