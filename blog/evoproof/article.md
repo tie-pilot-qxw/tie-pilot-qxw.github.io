@@ -181,8 +181,6 @@ One more premise helps explain why we need `StaticSafety`. Among other things, t
 
 The `∀` covers every execution prefix the formalized PTX memory model allows for any launch that meets the stated constraints. For the TMEM handoff, every read issued against that storage must complete before the warp frees it. Lean checked the argument from the stated premises to the safety theorem with no `sorry` placeholders.
 
-For run 22b, we used scripts to rewrite parts of the generated proofs without changing the theorem statements.
-
 ## A verifier that grows with its users
 
 One thing I like about working on GPU kernels is how quickly a trick that looks ingenious the first time becomes something you see everywhere. Someone finds a better way to keep the tensor cores busy. Soon a dozen kernels are doing some variation of it, each with a slightly different arrangement of buffers, warps, and barriers.
